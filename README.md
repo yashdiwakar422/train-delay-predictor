@@ -10,7 +10,9 @@ AI/ML in Transportation group project. A Streamlit app with five pages:
 | **Model performance** | Model comparison, before/after effect of the new features, range coverage, error vs distance ahead, confusion matrix and zone patterns. |
 | **About & ethics** | Data, method, limitations, privacy. |
 
-**Live app:** `https://<your-app-name>.streamlit.app` (add the link after deploying)
+**Live app:** https://indian-train-delay-predictor.streamlit.app
+
+**Notebook in Colab:** [Open 01_eda_and_modelling.ipynb](https://colab.research.google.com/github/yashdiwakar422/train-delay-predictor/blob/main/notebooks/01_eda_and_modelling.ipynb)
 
 ## Data
 
@@ -70,7 +72,6 @@ The app then shows a **"Rain along the route"** selector. "Auto" uses the live f
 train-delay-predictor/
 ├── app.py                       # Streamlit app (5 pages)
 ├── requirements.txt
-├── .streamlit/config.toml
 ├── src/
 │   ├── prepare_data.py          # download, clean, features, hotspot & reliability tables
 │   └── train_model.py           # baselines, RF, XGBoost, quantile ranges, classifier
@@ -103,11 +104,11 @@ python src/train_model.py         # ~6 min on 2 CPUs  (add --quick for a 1-min t
    ```bash
    git init && git add . && git commit -m "Train delay predictor"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/train-delay-predictor.git
+   git remote add origin https://github.com/yashdiwakar422/train-delay-predictor.git
    git push -u origin main
    ```
 3. Go to <https://share.streamlit.io>, sign in with GitHub, click **Create app**, pick the repo, branch `main` and main file `app.py`, then click **Deploy**.
-4. Paste the app URL at the top of this README.
+4. The app is live at https://indian-train-delay-predictor.streamlit.app (Python 3.13).
 
 ## Method in brief
 
