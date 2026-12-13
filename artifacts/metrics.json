@@ -1,0 +1,399 @@
+{
+  "split_date": "2024-09-24",
+  "global_mean": 33.485,
+  "train_rows": 937910,
+  "test_rows": 286868,
+  "has_rain": false,
+  "plan_features": [
+    "train_te",
+    "station_te",
+    "train_station_te",
+    "zone_code",
+    "type_code",
+    "stop_seq",
+    "stop_frac",
+    "route_frac",
+    "distance_km",
+    "sch_hour",
+    "day_of_week",
+    "is_weekend",
+    "trains_same_hour",
+    "station_daily_trains",
+    "degree",
+    "section_trains",
+    "is_hub",
+    "km_since_prev",
+    "sch_run_min",
+    "sched_speed"
+  ],
+  "live_features": [
+    "train_te",
+    "station_te",
+    "train_station_te",
+    "zone_code",
+    "type_code",
+    "stop_seq",
+    "stop_frac",
+    "route_frac",
+    "distance_km",
+    "sch_hour",
+    "day_of_week",
+    "is_weekend",
+    "trains_same_hour",
+    "station_daily_trains",
+    "degree",
+    "section_trains",
+    "is_hub",
+    "km_since_prev",
+    "sch_run_min",
+    "sched_speed",
+    "prev_delay",
+    "origin_dep_delay",
+    "ts_inc_te"
+  ],
+  "categories": {
+    "zone": {
+      "CR": 0,
+      "ECOR": 1,
+      "ECR": 2,
+      "ER": 3,
+      "KRCL": 4,
+      "NCR": 5,
+      "NE": 6,
+      "NFR": 7,
+      "NR": 8,
+      "NWR": 9,
+      "SCR": 10,
+      "SECR": 11,
+      "SER": 12,
+      "SR": 13,
+      "SWR": 14,
+      "WCR": 15,
+      "WR": 16
+    },
+    "train_type": {
+      "Duronto": 0,
+      "Garib Rath": 1,
+      "Humsafar": 2,
+      "MEMU/DEMU": 3,
+      "Mail/Express": 4,
+      "Passenger": 5,
+      "Rajdhani": 6,
+      "Shatabdi": 7,
+      "Special": 8,
+      "Superfast": 9,
+      "Tejas": 10,
+      "Vande Bharat": 11
+    }
+  },
+  "bands": [
+    "On time (<=15 min)",
+    "Moderate (15-60)",
+    "Severe (>60)"
+  ],
+  "regression": {
+    "Naive: historical mean (train x station)": {
+      "MAE": 31.68,
+      "RMSE": 60.9,
+      "R2": 0.2
+    },
+    "Naive: same as previous stop": {
+      "MAE": 9.64,
+      "RMSE": 27.44,
+      "R2": 0.838
+    },
+    "Linear Regression (live)": {
+      "MAE": 8.75,
+      "RMSE": 24.36,
+      "R2": 0.872
+    },
+    "Ridge (alpha=10) (live)": {
+      "MAE": 8.75,
+      "RMSE": 24.36,
+      "R2": 0.872
+    },
+    "Lasso (alpha=0.1) (live)": {
+      "MAE": 8.69,
+      "RMSE": 24.37,
+      "R2": 0.872
+    },
+    "Random Forest (live)": {
+      "MAE": 7.65,
+      "RMSE": 23.41,
+      "R2": 0.882
+    },
+    "XGBoost (live) - without context features": {
+      "MAE": 6.91,
+      "RMSE": 22.81,
+      "R2": 0.888
+    },
+    "XGBoost (planning) - without context features": {
+      "MAE": 25.74,
+      "RMSE": 61.53,
+      "R2": 0.183
+    },
+    "XGBoost (live)": {
+      "MAE": 6.6,
+      "RMSE": 22.39,
+      "R2": 0.892
+    },
+    "XGBoost (planning)": {
+      "MAE": 25.63,
+      "RMSE": 61.47,
+      "R2": 0.185
+    }
+  },
+  "classification": {
+    "accuracy": 0.884,
+    "macro_F1": 0.868,
+    "confusion_matrix": [
+      [
+        163838,
+        9943,
+        1568
+      ],
+      [
+        15297,
+        58795,
+        1695
+      ],
+      [
+        1578,
+        3111,
+        31043
+      ]
+    ],
+    "labels": [
+      "On time (<=15 min)",
+      "Moderate (15-60)",
+      "Severe (>60)"
+    ]
+  },
+  "intervals": {
+    "plan_coverage_p10_p90": 0.827,
+    "live_coverage_p10_p90": 0.798,
+    "live_km_bins": [
+      0,
+      50,
+      100,
+      200,
+      400,
+      800,
+      1500,
+      5000
+    ],
+    "live_err_q10": [
+      -5.64,
+      -8.78,
+      -11.81,
+      -13.57,
+      -18.13,
+      -22.95,
+      -17.85
+    ],
+    "live_err_q90": [
+      11.14,
+      19.68,
+      26.97,
+      37.31,
+      59.99,
+      98.19,
+      121.33
+    ],
+    "live_mae_by_km": [
+      6.75,
+      10.88,
+      14.31,
+      18.38,
+      26.82,
+      38.32,
+      45.68
+    ]
+  },
+  "feature_importance_live": {
+    "ts_inc_te": 0.3285999894142151,
+    "prev_delay": 0.1606999933719635,
+    "sch_run_min": 0.08429999649524689,
+    "sched_speed": 0.07900000363588333,
+    "train_station_te": 0.05559999868273735,
+    "origin_dep_delay": 0.035100001841783524,
+    "station_te": 0.03290000185370445,
+    "type_code": 0.02759999968111515,
+    "stop_seq": 0.022299999371170998,
+    "distance_km": 0.0210999995470047,
+    "km_since_prev": 0.018699999898672104,
+    "train_te": 0.017799999564886093,
+    "station_daily_trains": 0.016100000590085983,
+    "trains_same_hour": 0.01600000075995922,
+    "route_frac": 0.015300000086426735,
+    "stop_frac": 0.011699999682605267,
+    "zone_code": 0.011099999770522118,
+    "section_trains": 0.01080000028014183,
+    "sch_hour": 0.010300000198185444,
+    "degree": 0.010099999606609344,
+    "is_hub": 0.009600000455975533,
+    "day_of_week": 0.003000000026077032,
+    "is_weekend": 0.0026000000070780516
+  },
+  "feature_importance_plan": {
+    "train_station_te": 0.41940000653266907,
+    "train_te": 0.09920000284910202,
+    "type_code": 0.09769999980926514,
+    "station_te": 0.05000000074505806,
+    "distance_km": 0.042100001126527786,
+    "route_frac": 0.03449999913573265,
+    "sch_run_min": 0.027899999171495438,
+    "zone_code": 0.027300000190734863,
+    "stop_seq": 0.026000000536441803,
+    "day_of_week": 0.024900000542402267,
+    "trains_same_hour": 0.023399999365210533,
+    "stop_frac": 0.021199999377131462,
+    "section_trains": 0.02070000022649765,
+    "station_daily_trains": 0.01600000075995922,
+    "sch_hour": 0.014100000262260437,
+    "sched_speed": 0.013899999670684338,
+    "km_since_prev": 0.013899999670684338,
+    "degree": 0.011099999770522118,
+    "is_weekend": 0.011099999770522118,
+    "is_hub": 0.00559999980032444
+  },
+  "zone_stats": [
+    {
+      "zone": "CR",
+      "mean": 45.3,
+      "median": 12.0,
+      "count": 86990
+    },
+    {
+      "zone": "ECOR",
+      "mean": 36.8,
+      "median": 11.0,
+      "count": 60045
+    },
+    {
+      "zone": "ECR",
+      "mean": 39.4,
+      "median": 10.0,
+      "count": 95492
+    },
+    {
+      "zone": "ER",
+      "mean": 19.7,
+      "median": 3.0,
+      "count": 56414
+    },
+    {
+      "zone": "KRCL",
+      "mean": 75.8,
+      "median": 47.0,
+      "count": 18913
+    },
+    {
+      "zone": "NCR",
+      "mean": 51.1,
+      "median": 18.0,
+      "count": 63970
+    },
+    {
+      "zone": "NE",
+      "mean": 35.7,
+      "median": 8.0,
+      "count": 49018
+    },
+    {
+      "zone": "NFR",
+      "mean": 31.7,
+      "median": 8.0,
+      "count": 41501
+    },
+    {
+      "zone": "NR",
+      "mean": 34.8,
+      "median": 9.0,
+      "count": 144850
+    },
+    {
+      "zone": "NWR",
+      "mean": 15.5,
+      "median": 5.0,
+      "count": 71329
+    },
+    {
+      "zone": "SCR",
+      "mean": 38.0,
+      "median": 14.0,
+      "count": 129533
+    },
+    {
+      "zone": "SECR",
+      "mean": 54.2,
+      "median": 10.0,
+      "count": 27500
+    },
+    {
+      "zone": "SER",
+      "mean": 46.1,
+      "median": 10.0,
+      "count": 40913
+    },
+    {
+      "zone": "SR",
+      "mean": 22.5,
+      "median": 8.0,
+      "count": 117998
+    },
+    {
+      "zone": "SWR",
+      "mean": 20.1,
+      "median": 7.0,
+      "count": 53190
+    },
+    {
+      "zone": "WCR",
+      "mean": 44.9,
+      "median": 13.0,
+      "count": 68567
+    },
+    {
+      "zone": "WR",
+      "mean": 15.1,
+      "median": 4.0,
+      "count": 98555
+    }
+  ],
+  "hourly_mean": {
+    "0": 37.7,
+    "1": 36.4,
+    "2": 40.0,
+    "3": 38.0,
+    "4": 34.0,
+    "5": 32.0,
+    "6": 28.7,
+    "7": 27.8,
+    "8": 27.8,
+    "9": 29.6,
+    "10": 33.6,
+    "11": 33.9,
+    "12": 35.8,
+    "13": 38.0,
+    "14": 39.5,
+    "15": 38.3,
+    "16": 37.7,
+    "17": 34.9,
+    "18": 33.9,
+    "19": 33.0,
+    "20": 32.1,
+    "21": 31.3,
+    "22": 33.6,
+    "23": 35.2
+  },
+  "weekday_mean": {
+    "0": 34.3,
+    "1": 32.7,
+    "2": 34.7,
+    "3": 35.4,
+    "4": 33.1,
+    "5": 33.3,
+    "6": 33.8
+  }
+}
